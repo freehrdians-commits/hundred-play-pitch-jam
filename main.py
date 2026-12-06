@@ -20,6 +20,10 @@ MAX_WORDS = 120
 
 
 def main() -> None:
+    labels = ("Name:", "Hook:", "Core loop:", "Why replay:")
+    for line, label in zip(LINES, labels):
+        assert line.startswith(label), f"line must start with {label!r}"
+        assert len(line.strip()) > len(label), f"line {label!r} must not be empty"
     text = "\n".join(line.strip() for line in LINES)
     assert text.count("\n") == 3, "pitch must be exactly four lines"
     assert 1 <= len(text) <= MAX_CHARS, f"pitch length {len(text)} out of range"
